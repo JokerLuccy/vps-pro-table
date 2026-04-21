@@ -1,0 +1,33 @@
+import * as i0 from "@angular/core";
+import * as i1 from "./pro-table.component";
+import * as i2 from "./components/colmuns-setting/colmuns-setting.component";
+import * as i3 from "./components/dynamic-search-field/dynamic-search-field.component";
+import * as i4 from "@angular/common";
+import * as i5 from "@angular/forms";
+import * as i6 from "@angular/common/http";
+import * as i7 from "@angular/router";
+import * as i8 from "ng-zorro-antd/form";
+import * as i9 from "ng-zorro-antd/select";
+import * as i10 from "ng-zorro-antd/space";
+import * as i11 from "ng-zorro-antd/grid";
+import * as i12 from "ng-zorro-antd/input";
+import * as i13 from "ng-zorro-antd/popover";
+import * as i14 from "ng-zorro-antd/icon";
+import * as i15 from "ng-zorro-antd/button";
+import * as i16 from "./page-container/page-container.module";
+import * as i17 from "./table-search-bar/table-search-bar-module";
+import * as i18 from "ng-zorro-antd/table";
+import * as i19 from "./plate-input/plate-input.module";
+import * as i20 from "ng-zorro-antd/date-picker";
+import * as i21 from "ng-zorro-antd/modal";
+import * as i22 from "ng-zorro-antd/checkbox";
+import * as i23 from "ng-zorro-antd/typography";
+import * as i24 from "@angular/cdk/drag-drop";
+import * as i25 from "ng-zorro-antd/auto-complete";
+import * as i26 from "ng-zorro-antd/input-number";
+import * as i27 from "ng-zorro-antd/tooltip";
+export declare class ProTableModule {
+    static ɵfac: i0.ɵɵFactoryDeclaration<ProTableModule, never>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<ProTableModule, [typeof i1.ProTableComponent, typeof i2.ColmunsSettingComponent, typeof i3.DynamicSearchFieldComponent], [typeof i4.CommonModule, typeof i5.FormsModule, typeof i6.HttpClientModule, typeof i7.RouterModule, typeof i8.NzFormModule, typeof i9.NzSelectModule, typeof i10.NzSpaceModule, typeof i11.NzGridModule, typeof i12.NzInputModule, typeof i5.ReactiveFormsModule, typeof i13.NzPopoverModule, typeof i14.NzIconModule, typeof i15.NzButtonModule, typeof i16.PageContainerModule, typeof i17.TableSearchBarModule, typeof i18.NzTableModule, typeof i19.PlateInputModule, typeof i20.NzDatePickerModule, typeof i21.NzModalModule, typeof i22.NzCheckboxModule, typeof i23.NzTypographyModule, typeof i24.DragDropModule, typeof i22.NzCheckboxModule, typeof i25.NzAutocompleteModule, typeof i26.NzInputNumberModule, typeof i27.NzToolTipModule], [typeof i1.ProTableComponent]>;
+    static ɵinj: i0.ɵɵInjectorDeclaration<ProTableModule>;
+}

@@ -1,0 +1,72 @@
+<div class="action-pic-btn" (click)="handleModalVisible()" title="列设置">
+  <i nz-icon nzType="setting" nzTheme="outline"></i>
+</div>
+
+<nz-modal
+  [(nzVisible)]="modalVisible"
+  [nzWidth]="820"
+  [nzTitle]="modalTitle"
+  (nzOnCancel)="handleModalClose()"
+  [nzContent]="modalBody"
+  [nzBodyStyle]="{ padding: '12px' }"
+  (nzOnOk)="handleConfirm()"
+  [nzWrapClassName]="'draggable-modal'"
+>
+  <ng-template #modalTitle>
+    <div
+      class="modal-drag-handle"
+      cdkDrag
+      [cdkDragRootElement]="'.draggable-modal .ant-modal'"
+      cdkDragHandle
+      [cdkDragBoundary]="'.draggable-modal'"
+    >
+      <span>设置显示字段</span>
+    </div>
+  </ng-template>
+  <ng-template #modalBody>
+    <div class="modal-body">
+      <div class="check-box-list">
+        <div class="mb-12">可选字段</div>
+        <nz-checkbox-wrapper style="width: 100%">
+          <div nz-row [nzGutter]="[24, 24]">
+            <div nz-col nzSpan="6" *ngFor="let item of options">
+              <label
+                nz-checkbox
+                nzValue="item.value"
+                [ngModel]="item.checked"
+                (ngModelChange)="handleCheckBoxChange($event, item)"
+                >{{ item.label }}</label
+              >
+            </div>
+          </div>
+        </nz-checkbox-wrapper>
+      </div>
+      <div class="sort-list">
+        <div nz-typography class="mb-4">当前已经选定的字段</div>
+        <div
+          nz-typography
+          nzType="secondary"
+          class="mb-4"
+          [style.fontSize]="'12px'"
+        >
+          提示：可拖动排序
+        </div>
+        <div #sortableContainer class="sortable-container">
+          <div
+            class="sort-list-item mb-12"
+            *ngFor="let item of selectedColumns; trackBy: trackByColumn"
+          >
+            {{ item.title }}
+            <a
+              href="javascript:void(0)"
+              class="fieldd-remove"
+              title="删除"
+              (click)="handleSelectRemove(item.prop)"
+              >×</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</nz-modal>

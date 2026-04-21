@@ -1,0 +1,277 @@
+@import "./theme.less";
+
+.ant-btn {
+  &.ant-btn-primary:not([disabled]):not([nztype="link"]):hover,
+  &.ant-btn-primary:not([disabled]):not([nztype="link"]):focus {
+    background: @primary-color !important;
+  }
+  &.ant-btn:not([disabled]):hover,
+  &.ant-btn:not([disabled]):focus {
+    border-color: none !important;
+  }
+  &.ant-btn-primary[disabled]:not([nztype="link"]) {
+    background: @custom-primary-disabled-bg !important;
+    color: @custom-primary-disabled-color !important;
+    border-color: transparent !important;
+  }
+}
+
+// 选择框相关设置
+.ant-select {
+  &.ant-select-disabled .ant-select-selection-item {
+    color: @form-item-disabled-color;
+  }
+}
+
+// 多选框相关设置
+.ant-select-multiple {
+  &.ant-select-show-arrow .ant-select-selector,
+  &.ant-select-allow-clear .ant-select-selector {
+    padding-right: 0 !important;
+  }
+  .ant-select-selection-item {
+    margin-right: 2px !important;
+    padding-left: 4px !important;
+  }
+}
+
+// 表格相关设置
+.ant-table {
+  .ant-table-thead th {
+    font-weight: 700;
+  }
+
+  .ant-table-row {
+    height: 36px !important;
+  }
+  .ant-table-tbody > tr.ant-table-custom-row-even > td {
+    background-color: @custom-table-row-even-bg;
+  }
+  .ant-table-tbody > tr.ant-table-custom-row-odd > td {
+    background-color: @custom-table-row-odd-bg;
+  }
+  .ant-table-tbody > tr.ant-table-custom-row-selected > td {
+    background-color: @table-row-hover-bg;
+  }
+
+  .ant-table-tbody > tr:hover > td {
+    background-color: @table-row-hover-bg;
+  }
+
+  .ant-table-tbody > tr > td:not([class*="nz-disable-td"]) {
+    padding: @custom-table-padding-vertical @custom-table-padding-horizontal !important;
+  }
+  .ant-table-tbody > tr > td.nz-disable-td {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+// 页码相关设置
+.ant-table-pagination,
+.ant-pagination {
+  position: relative;
+  margin: @custom-table-pagination-margin-vertical
+    @custom-table-pagination-margin-horizontal !important;
+
+  .ant-pagination-item-active > a {
+    color: @pagination-item-color-active;
+  }
+  .ant-pagination-item-active:focus a,
+  .ant-pagination-item-active:hover a {
+    color: @pagination-item-color-active;
+  }
+  .ant-pagination-prev,
+  .ant-pagination-next {
+    border: 1px solid @border-color-split;
+    & > .ant-pagination-item-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+  .ant-pagination-prev {
+    margin-right: 8px !important;
+  }
+  .ant-pagination-total-text {
+    position: absolute;
+    left: 0;
+    color: #7c7c7c;
+  }
+  .ant-pagination-disabled {
+    background-color: @custom-pagination-disabled-bg !important;
+    border: 1px solid @custom-pagination-disabled-border-color !important;
+    .ant-pagination-item-link > .anticon {
+      color: @custom-pagination-disabled-border-color !important;
+    }
+  }
+  .ant-pagination-options {
+    margin-left: 8px !important;
+  }
+  .ant-pagination-item {
+    margin: 0 8px 0 0 !important;
+    &:not(.ant-pagination-item-active) {
+      background: #fff !important;
+      border: 1px solid @border-color-base !important;
+      a {
+        color: @custom-label-color !important;
+      }
+    }
+    &:not(.ant-pagination-item-active):hover {
+      background-color: @disabled-bg !important;
+    }
+    &:not(.ant-pagination-item-active):active {
+      background-color: @custom-pagination-active-bg !important;
+    }
+  }
+  a {
+    text-decoration: none;
+  }
+}
+
+// InputNumber相关设置
+.ant-input-number {
+  width: 100%;
+  .ant-input-number-input {
+    padding-left: @custom-input-number-padding-horizontal-base;
+    padding-right: @custom-input-number-padding-horizontal-base;
+  }
+}
+
+.ant-dropdown-menu {
+  .ant-dropdown-menu-item:not(.ant-dropdown-menu-item-disabled):hover,
+  .ant-dropdown-menu-submenu-title:not(
+      .ant-dropdown-menu-submenu-title-disabled
+    ):hover {
+    background-color: @primary-color !important;
+    color: #fff !important;
+  }
+}
+
+// Space相关设置
+.ant-space {
+  .ant-space-item:last-child {
+    margin-right: 0 !important;
+  }
+}
+
+// Radio相关设置
+.ant-radio-group {
+  & > label > span:last-child {
+    padding-left: @custom-radio-padding-horizontal;
+    padding-right: @custom-radio-padding-horizontal;
+  }
+  & > label:not([class*="ant-radio-wrapper-disabled"]) > span:last-child {
+    color: @custom-text-color2;
+  }
+  & > label[class*="ant-radio-wrapper-disabled"] > span:last-child {
+    color: @custom-text-color5;
+  }
+}
+
+// Form相关设置
+[nz-form] {
+  .ant-form-item-explain-error {
+    font-size: @custom-form-item-error-font-size;
+    color: @label-required-color;
+    height: 23px;
+    line-height: 23px;
+  }
+  .ant-form-item {
+    margin-bottom: 8px !important;
+  }
+}
+
+// Checkbox相关设置
+[nz-checkbox] {
+  & > span:last-child {
+    padding-left: @custom-checkbox-padding-horizontal;
+    padding-right: @custom-checkbox-padding-horizontal;
+  }
+}
+
+// Modal相关设置
+.ant-modal:not([class*="ant-modal-confirm"]) {
+  .ant-modal-body {
+    padding: 16px 32px 24px 32px;
+
+    // 当宽度小于 500px 时应用特殊 padding
+    &.narrow-width {
+      padding: 16px 0px 24px 0px;
+    }
+  }
+}
+
+// Modal Confirm相关设置
+.ant-modal:has([class*="ant-modal-confirm"]) {
+  .ant-modal-confirm-body {
+    .anticon {
+      font-size: @custom-modal-confirm-icon-size;
+      margin-right: 8px;
+    }
+    .ant-modal-confirm-title {
+      color: @custom-modal-confirm-title-color;
+      font-weight: bold;
+      font-size: @custom-modal-confirm-title-font-size;
+    }
+  }
+  .ant-modal-confirm-btns {
+    margin: @custom-modal-confirm-btns-margin;
+  }
+}
+
+// Message相关设置
+.ant-message {
+  .ant-message-notice-content {
+    color: @custom-text-color2;
+    i {
+      font-size: @custom-modal-confirm-icon-size;
+      margin-right: 8px;
+    }
+    span {
+      position: relative;
+      top: -2px;
+    }
+  }
+}
+
+// Step相关设置
+.ant-steps {
+  .ant-steps-item-active {
+    .ant-steps-item-title,
+    .ant-steps-item-description {
+      color: @custom-step-color !important;
+    }
+  }
+  .ant-steps-item-wait {
+    .ant-steps-item-icon {
+      border: none;
+      background: @custom-step-wait-icon-background;
+    }
+    .ant-steps-item-title,
+    .ant-steps-item-description {
+      color: @custom-step-wait-color !important;
+    }
+  }
+  .ant-steps-icon {
+    top: 0 !important;
+  }
+}
+
+/* 使用 CSS 变量，避免 JS 动态修改样式 */
+[class*="ant-form-custom"] .ant-form-item-label:not([custom-width]) {
+  width: var(--label-width, 120px) !important;
+}
+
+[class*="ant-form-custom"] .ant-form-item-label:not([custom-align]) {
+  text-align: var(--label-align, right) !important;
+}
+
+/* 支持自定义属性覆盖 */
+[class*="ant-form-custom"] .ant-form-item-label[custom-width] {
+  width: attr(custom-width) !important;
+}
+
+[class*="ant-form-custom"] .ant-form-item-label[custom-align] {
+  text-align: attr(custom-align) !important;
+}

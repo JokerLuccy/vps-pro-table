@@ -1,0 +1,12 @@
+{
+  "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../dist/pro-table",
+  "lib": {
+    "entryFile": "src/public-api.ts"
+  },
+  "assets": [
+    "src/lib/styles/theme.less",
+    "src/lib/styles/custom-antd.less",
+    "src/lib/styles/margin.css"
+  ]
+}

@@ -1,0 +1,56 @@
+<div
+  class="plate-antd-input-container"
+  [class.plate-antd-input-disabled]="disabled"
+>
+  <div
+    class="plate-input-prefix"
+    [class.plate-input-prefix-disabled]="disabled"
+    nz-popover
+    nzPopoverPlacement="bottom"
+    nzPopoverOverlayClassName="plate-input-popover"
+    [(nzPopoverVisible)]="nzPopoverVisible"
+    [nzPopoverTrigger]="'manual'"
+    [nzPopoverContent]="contentTemplate"
+    (click)="handlePrefixClick($event)"
+  >
+    {{ platePrefix | uppercase }}
+    <i
+      class="plate-input-icon-down"
+      [nzRotate]="nzPopoverVisible ? 180 : 0"
+      nz-icon
+      nzType="down"
+      nzTheme="outline"
+    ></i>
+  </div>
+  <ng-template #contentTemplate>
+    <div nz-row style="height: 100%">
+      <div
+        nz-col
+        nzSpan="4"
+        *ngFor="let item of platePrefixOptions"
+        class="plate-input-popover-item"
+        (click)="!disabled && handlePlatePrefix(item.value)"
+        [ngClass]="{
+          'plate-input-popover-item-active': item.value === platePrefix,
+          'plate-input-popover-item-default': item.value !== platePrefix
+        }"
+      >
+        <div class="plate-input-popover-item-label">
+          {{ item.label }}
+        </div>
+      </div>
+    </div>
+  </ng-template>
+  <input
+    class="plate-input-suffix"
+    type="text"
+    nz-input
+    allow-trim
+    style="width: 75%"
+    [value]="plateSuffix | uppercase"
+    [disabled]="disabled"
+    (blur)="!disabled && handleAntdPlateSuffixBlur($event)"
+    placeholder="请输入"
+    maxlength="8"
+  />
+</div>

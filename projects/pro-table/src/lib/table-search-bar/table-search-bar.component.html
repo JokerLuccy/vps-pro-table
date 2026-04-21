@@ -1,0 +1,19 @@
+<div class="table-search-bar">
+  <div
+    class="table-search-bar-left"
+    style="--label-width: {{ labelWidth }}; --label-align: {{ labelAlign }}; --form-item-width: {{ formItemWidth }};"
+  >
+    <ng-container *ngTemplateOutlet="leftContentTpl"></ng-container>
+  </div>
+  <div class="table-search-bar-right">
+    <nz-space nzDirection="vertical" nzAlign="end">
+      <ng-template nzSpaceItem>
+        <ng-container *ngTemplateOutlet="actionTextBtnTpl"></ng-container>
+      </ng-template>
+      <ng-template nzSpaceItem>
+        <ng-container *ngTemplateOutlet="actionImgBtnTpl"></ng-container>
+      </ng-template>
+    </nz-space>
+    <!-- <ng-container *ngTemplateOutlet="rightContentTpl"></ng-container> -->
+  </div>
+</div>
