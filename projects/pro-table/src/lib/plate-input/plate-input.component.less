@@ -1,0 +1,82 @@
+@import "../styles/theme.less";
+
+::ng-deep .plate-input-popover {
+  box-sizing: border-box;
+  padding: 5px 0;
+  .ant-popover-inner-content {
+    width: 387px;
+    height: 264px;
+    padding: 0;
+    .plate-input-popover-item {
+      height: 42px;
+      box-sizing: border-box;
+      padding: 6px 12px;
+      cursor: pointer;
+      .plate-input-popover-item-label {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid #ccc;
+      }
+    }
+    .plate-input-popover-item-default:hover {
+      background-color: #eaeaea;
+    }
+    .plate-input-popover-item-active {
+      background-color: #096dd9;
+      color: #fff;
+    }
+  }
+}
+
+// hover时，创建伪元素重写右侧边框
+::ng-deep .plate-input-prefix:hover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 100%;
+  background-color: transparent;
+  z-index: 2;
+}
+
+::ng-deep .plate-antd-input-container {
+  width: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  .plate-input-prefix {
+    width: 60px;
+    text-align: center;
+    min-height: 32px;
+    border: 1px solid #d9d9d9;
+    border-radius: @border-radius-base;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    background-color: #fff;
+    .plate-input-icon-down {
+      position: absolute;
+      top: 50%;
+      right: 5px;
+      transform: translateY(-50%);
+      font-size: 10px;
+    }
+  }
+  .plate-input-prefix:hover:not(.plate-input-prefix-disabled) {
+    border-color: @primary-color;
+  }
+  .plate-input-prefix-disabled {
+    background-color: @input-disabled-bg;
+    border-color: @border-color-base;
+    cursor: not-allowed;
+    color: @input-disabled-color;
+  }
+  .plate-input-suffix {
+    width: calc(100% - 60px);
+  }
+}

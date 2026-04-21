@@ -1,0 +1,33 @@
+import { OnInit, OnDestroy, ChangeDetectorRef, ElementRef } from "@angular/core";
+import { ControlValueAccessor } from "@angular/forms";
+import { PlatePrefixLoadService, PlatePrefixOption } from "../tokens";
+import * as i0 from "@angular/core";
+export declare class PlateInputComponent implements OnInit, OnDestroy, ControlValueAccessor {
+    private cdr;
+    private elementRef;
+    private platePrefixLoadService?;
+    nzPopoverVisible: boolean;
+    platePrefix: string;
+    plateSuffix: string;
+    platePrefixOptions: Array<PlatePrefixOption>;
+    disabled: boolean;
+    private onChange;
+    private onTouched;
+    private clickOutsideHandler?;
+    constructor(cdr: ChangeDetectorRef, elementRef: ElementRef, platePrefixLoadService?: PlatePrefixLoadService);
+    ngOnInit(): void;
+    handlePlatePrefix(value: string): void;
+    writeValue(value: string): void;
+    registerOnChange(fn: (value: string) => void): void;
+    registerOnTouched(fn: () => void): void;
+    setDisabledState(isDisabled: boolean): void;
+    handlePrefixClick(event: Event): void;
+    private attachClickOutsideListener;
+    private removeClickOutsideListener;
+    ngOnDestroy(): void;
+    private emitValue;
+    onBlur(): void;
+    handleAntdPlateSuffixBlur(event: any): void;
+    static ɵfac: i0.ɵɵFactoryDeclaration<PlateInputComponent, [null, null, { optional: true; }]>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<PlateInputComponent, "app-plate-input", never, {}, {}, never, never, false, never>;
+}

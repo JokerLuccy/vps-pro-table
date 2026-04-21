@@ -1,0 +1,377 @@
+<app-page-container
+  [title]="title"
+  [showHeader]="showSearchBar"
+  ngClass="pro-table-container"
+>
+  <ng-template #header>
+    <app-table-search-bar
+      *ngIf="showSearchBar"
+      [labelWidth]="labelWidth"
+      [labelAlign]="labelAlign"
+      [formItemWidth]="formItemWidth"
+    >
+      <ng-template #leftContent>
+        <nz-form-item
+          *ngFor="let column of _searchFiledColumns"
+          [ngClass]="getFormItemClassName(column)"
+        >
+          <nz-form-label *ngIf="!getFieldProps(column).hideLabel" nzNoColon>
+            <!-- 检查是否有自定义label模板 -->
+            <ng-container
+              *ngIf="
+                column.customLabelRender &&
+                  getLabelTemplate(column.customLabelRender);
+                else defaultLabel
+              "
+            >
+              <ng-container
+                [ngTemplateOutlet]="getLabelTemplate(column.customLabelRender)"
+                [ngTemplateOutletContext]="{
+                  $implicit: column,
+                  column: column,
+                  fieldProps: getFieldProps(column)
+                }"
+              >
+              </ng-container>
+            </ng-container>
+            <ng-template #defaultLabel>
+              {{ getFieldProps(column).label || column.title }}
+            </ng-template>
+          </nz-form-label>
+          <nz-form-control *ngIf="column.valueType === 'input'">
+            <input
+              nz-input
+              [name]="getFieldProps(column).name || column.prop"
+              [placeholder]="getFieldProps(column).placeHolder"
+              [disabled]="getFieldProps(column).disabled"
+              [(ngModel)]="
+                _searchParams[getFieldProps(column).name || column.prop]
+              "
+            />
+          </nz-form-control>
+          <nz-form-control *ngIf="column.valueType === 'inputPlate'">
+            <app-plate-input
+              [name]="getFieldProps(column).name || column.prop"
+              [(ngModel)]="
+                _searchParams[getFieldProps(column).name || column.prop]
+              "
+            ></app-plate-input>
+          </nz-form-control>
+          <nz-form-control *ngIf="column.valueType === 'select'">
+            <nz-select
+              [(ngModel)]="
+                _searchParams[getFieldProps(column).name || column.prop]
+              "
+              [nzAllowClear]="getFieldProps(column).allowClear"
+              [nzPlaceHolder]="getFieldProps(column).placeHolder"
+              [name]="getFieldProps(column).name || column.prop"
+              [nzOptions]="getFieldProps(column).options"
+              [nzDisabled]="getFieldProps(column).disabled"
+            >
+            </nz-select>
+          </nz-form-control>
+          <nz-form-control *ngIf="column.valueType === 'selectMultiple'">
+            <nz-select
+              [(ngModel)]="
+                _searchParams[getFieldProps(column).name || column.prop]
+              "
+              [nzAllowClear]="getFieldProps(column).allowClear"
+              [nzPlaceHolder]="getFieldProps(column).placeHolder"
+              [name]="getFieldProps(column).name || column.prop"
+              [nzOptions]="getFieldProps(column).options"
+              [nzDisabled]="getFieldProps(column).disabled"
+              nzMode="multiple"
+              [nzMaxTagCount]="2"
+              [nzMaxTagPlaceholder]="nzMaxTagPlaceholder"
+              [nzCustomTemplate]="defaultTemplate"
+            >
+              <ng-template #nzMaxTagPlaceholder>
+                +
+                {{
+                  _searchParams[getFieldProps(column).name || column.prop]
+                    ?.length
+                }}
+              </ng-template>
+              <ng-template #defaultTemplate let-selected>
+                {{ selected.nzLabel.length > 4 ? selected.nzLabel.substring(0, 4) + '...' : selected.nzLabel }}
+              </ng-template>
+            </nz-select>
+          </nz-form-control>
+          <nz-form-control *ngIf="column.valueType === 'date'">
+            <nz-date-picker
+              [nzShowTime]="getFieldProps(column).showTime"
+              [nzFormat]="getFieldProps(column).format"
+              [nzPlaceHolder]="getFieldProps(column).placeHolder"
+              [nzAllowClear]="getFieldProps(column).allowClear"
+              [nzDisabled]="getFieldProps(column).disabled"
+              [(ngModel)]="
+                _searchParams[getFieldProps(column).name || column.prop]
+              "
+              [nzMode]="getFieldProps(column).mode"
+            ></nz-date-picker>
+          </nz-form-control>
+          <nz-form-control *ngIf="column.valueType === 'checkbox'">
+            <nz-checkbox-group
+              [class]="
+                getFieldProps(column).noStyle
+                  ? 'pro-table-checkboxgroup-nostyle'
+                  : ''
+              "
+              [(ngModel)]="getFieldProps(column).options"
+              [nzDisabled]="getFieldProps(column).disabled"
+              (ngModelChange)="
+                handleFieldCheckBoxChange(
+                  $event,
+                  getFieldProps(column).name || column.prop
+                )
+              "
+            ></nz-checkbox-group>
+          </nz-form-control>
+          <nz-form-control *ngIf="column.valueType === 'autoComplete'">
+            <input
+              nz-input
+              [(ngModel)]="
+                _searchParams[getFieldProps(column)?.name || column.prop]
+              "
+              (input)="handleAutoCompleteInput($event, column)"
+              [nzAutocomplete]="auto"
+              [disabled]="getFieldProps(column)?.disabled"
+              [placeholder]="getFieldProps(column)?.placeHolder"
+            />
+            <nz-autocomplete
+              [nzBackfill]="getFieldProps(column).backFill"
+              [nzDefaultActiveFirstOption]="
+                getFieldProps(column).defaultActiveFirstOption
+              "
+              [nzWidth]="getFieldProps(column).width"
+              #auto
+            >
+              <nz-auto-option
+                *ngFor="let option of getAutoCompleteDataSource(column)"
+                [nzValue]="
+                  getFieldProps(column).returnFullData ? option : option.value
+                "
+                [nzLabel]="option.label"
+                [nzDisabled]="option.disabled"
+              >
+                {{ option.label }}
+              </nz-auto-option>
+            </nz-autocomplete>
+          </nz-form-control>
+          <nz-form-control *ngIf="column.valueType === 'custom'">
+            <app-dynamic-search-field
+              [component]="getFieldProps(column).component"
+              [value]="_searchParams[getFieldProps(column).name || column.prop]"
+              [props]="getFieldProps(column)"
+              (valueChange)="
+                setFieldValue(getFieldProps(column).name || column.prop, $event)
+              "
+            ></app-dynamic-search-field>
+          </nz-form-control>
+          <nz-form-control *ngIf="column.valueType === 'inputNumber'">
+            <nz-input-number
+              [style.width]="'100%'"
+              [(ngModel)]="
+                _searchParams[getFieldProps(column).name || column.prop]
+              "
+              [nzPlaceHolder]="getFieldProps(column).placeHolder"
+              [nzDisabled]="getFieldProps(column).disabled"
+              [nzFormatter]="getFieldProps(column).formatterPercent"
+              [nzParser]="getFieldProps(column).parserPercent"
+            ></nz-input-number>
+          </nz-form-control>
+        </nz-form-item>
+      </ng-template>
+      <ng-template #actionTextBtn>
+        <nz-space [nzSize]="4">
+          <ng-template nzSpaceItem *ngIf="showSearchBtn">
+            <button nz-button nzType="primary" (click)="handleSearch()">
+              {{ confirmBtnText }}
+            </button>
+          </ng-template>
+          <ng-template nzSpaceItem *ngIf="showClearBtn">
+            <button nz-button (click)="handleResetForm()">
+              {{ clearBtnText }}
+            </button>
+          </ng-template>
+        </nz-space>
+      </ng-template>
+      <ng-template #actionImgBtn>
+        <nz-space>
+          <ng-container *ngTemplateOutlet="imgActionBarTpl"></ng-container>
+          <ng-template nzSpaceItem class="setting-space-item" *ngIf="showColumnSetting">
+            <span nz-tooltip nzTooltipTitle="设置字段">
+              <app-colmuns-setting
+                [columns]="columns"
+                [selectedColumns]="_serverColumns"
+                [tableName]="tableName"
+                (afterConfirm)="handleColumnsSettingConfirm()"
+              ></app-colmuns-setting>
+            </span>
+          </ng-template>
+        </nz-space>
+      </ng-template>
+    </app-table-search-bar>
+  </ng-template>
+
+  <ng-template #body>
+    <div class="mb-4">
+      <ng-container *ngIf="showActionBar">
+        <ng-container *ngTemplateOutlet="actionBarTpl"></ng-container>
+      </ng-container>
+    </div>
+    <ng-container *ngIf="customTableRender">
+      <ng-container *ngTemplateOutlet="customTableRender"></ng-container>
+    </ng-container>
+    <nz-table
+      *ngIf="!customTableRender && _showTable && _columnsReady"
+      #dynamicTable
+      nzSize="small"
+      nzShowSizeChanger
+      [nzBordered]="bordered"
+      [nzOuterBordered]="outerBordered"
+      [nzData]="dataSource"
+      [nzPageIndex]="_pageInfo.pageIndex"
+      [nzPageSize]="_pageInfo.pageSize"
+      [nzTotal]="_pageInfo.total"
+      [nzPageSizeOptions]="_pageInfo.pageSizeOptions"
+      [nzShowPagination]="showPagination"
+      [nzShowTotal]="totalTemplate"
+      [nzLoading]="_loading"
+      [nzFrontPagination]="frontPagination"
+      [nzScroll]="scroll"
+      (nzPageIndexChange)="handlePageIndexChange($event)"
+      (nzPageSizeChange)="handlePageSizeChange($event)"
+    >
+      <thead>
+        <tr>
+          <!-- 复选框列（当 showCheckbox=true 时显示） -->
+          <th
+            *ngIf="showCheckbox"
+            [nzWidth]="'50px'"
+            [nzAlign]="'center'"
+            style="text-align: center"
+            [(nzChecked)]="_checkedAll"
+            [nzIndeterminate]="_indeterminate"
+            (nzCheckedChange)="toggleCheckAll($event)"
+            (click)="$event.stopPropagation()"
+          ></th>
+          <th
+            *ngFor="let column of _columns"
+            [nzWidth]="column.width"
+            [nzAlign]="column.align"
+            [nzLeft]="column.fixedLeft"
+            [nzRight]="column.fixedRight"
+            [nzShowSort]="!!column.sorter"
+            [nzSortOrder]="getSortOrder(column.prop)"
+            (nzSortOrderChange)="onSortChange(column.prop, $event)"
+          >
+            {{ column.title }}
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr
+          style="cursor: pointer"
+          *ngFor="let data; let i = index; of: dynamicTable.data"
+          [ngClass]="{
+            'ant-table-custom-row-selected': !!getTableRowChecked(data),
+            'ant-table-custom-row-even': i % 2 === 0,
+            'ant-table-custom-row-odd': i % 2 !== 0
+          }"
+          (click)="handleTableRowClick(data)"
+          (dblclick)="handleTableRowDbClick(data)"
+        >
+          <!-- 复选框列（当 showCheckbox=true 时显示） -->
+          <td
+            *ngIf="showCheckbox"
+            [nzAlign]="'center'"
+            style="text-align: center; width: 50px"
+            [(nzChecked)]="data.checked"
+            [nzDisabled]="isRowDisabled(data)"
+            (nzCheckedChange)="handleRowCheckedChange(data, $event)"
+            (click)="$event.stopPropagation()"
+          ></td>
+          <td
+            *ngFor="let column of _columns"
+            [nzLeft]="column.fixedLeft"
+            [nzRight]="column.fixedRight"
+            [nzAlign]="column.align"
+            [ngClass]="{
+              'pro-nowrap': true
+            }"
+          >
+            <!-- 检查是否有自定义模板 -->
+            <ng-container
+              *ngIf="
+                column.customRender && getTemplate(column.customRender);
+                let template
+              "
+            >
+              <ng-template
+                [ngTemplateOutlet]="template"
+                [ngTemplateOutletContext]="{
+                  $implicit: data,
+                  data: data,
+                  column: column,
+                  index: i,
+                  pageInfo: _pageInfo
+                }"
+              >
+              </ng-template>
+            </ng-container>
+
+            <!-- 默认渲染逻辑 -->
+            <ng-container
+              *ngIf="!column.customRender || !getTemplate(column.customRender)"
+            >
+              <ng-container *ngIf="column.ellipsis">
+                <div
+                  class="pro-ellipsis"
+                  [title]="data[column.prop]"
+                  [ngStyle]="{
+                    width: 'calc(' + column.width + ' - 25px)'
+                  }"
+                >
+                  {{ data[column.prop] }}
+                </div>
+              </ng-container>
+              <ng-container *ngIf="!column.ellipsis">
+                {{ data[column.prop] }}
+              </ng-container>
+            </ng-container>
+          </td>
+        </tr>
+        <tr *ngIf="summaryData && _pageInfo.total > 0">
+          <!-- 汇总行的复选框列（当 showCheckbox=true 时显示，但为空） -->
+          <td
+            *ngIf="showCheckbox"
+            style="font-weight: bold; border-right: 1px solid #e8e8e8"
+          ></td>
+          <td
+            *ngFor="let column; let i = index; of: _columns"
+            [nzLeft]="column.fixedLeft"
+            [nzRight]="column.fixedRight"
+            style="font-weight: bold; border-right: 1px solid #e8e8e8"
+            [nzAlign]="column.align"
+          >
+            <span *ngIf="i === 0">总计</span>
+            <ng-container *ngIf="i !== 0 && column.summary">
+              {{
+                column.summary?.format
+                  ? column.summary?.format(
+                      summaryData[column.summary?.name || column.prop]
+                    )
+                  : summaryData[column.summary?.name || column.prop]
+              }}
+            </ng-container>
+          </td>
+        </tr>
+      </tbody>
+      <ng-template #totalTemplate let-total
+        >共 {{ _pageInfo.total }} 条记录</ng-template
+      >
+    </nz-table>
+  </ng-template>
+</app-page-container>

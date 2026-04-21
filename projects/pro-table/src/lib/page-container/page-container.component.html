@@ -1,0 +1,12 @@
+<nz-card
+  [nzBorderless]="true"
+  [nzBodyStyle]="{ padding: '8px', width: '100%' }"
+>
+  <div class="page-container-title" *ngIf="title">{{ title }}</div>
+  <div class="page-container-header" *ngIf="showHeader">
+    <ng-container *ngTemplateOutlet="headerTpl"></ng-container>
+  </div>
+  <div class="page-container-body">
+    <ng-container *ngTemplateOutlet="bodyTpl"></ng-container>
+  </div>
+</nz-card>
